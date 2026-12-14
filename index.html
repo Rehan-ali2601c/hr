@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPECS Consulting — HR Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="9" fill="#1D4ED8"/>
+            <path d="M10 22V10h3.2v12H10Zm4.9 0V10h3.2v12h-3.2Zm4.9 0V10H23v12h-3.2Z" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>IPECS</strong>
+          <span>Consulting</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v9a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1v-9"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="attendance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Attendance</span>
+        </button>
+        <button class="nav-item" data-page="employees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0112 0"/><path d="M16 5.5a3 3 0 010 5.8"/><path d="M18 20a5.5 5.5 0 00-3-4.9"/></svg>
+          <span>Employees</span>
+        </button>
+        <button class="nav-item" data-page="leave">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 15l2.2 2.2L15 13"/></svg>
+          <span>Leave</span>
+        </button>
+        <button class="nav-item" data-page="payroll">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10.5h19"/><circle cx="17" cy="15" r="1.2"/></svg>
+          <span>Payroll &amp; Hiring</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="reset-btn" id="resetDemo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 109-9c-2.5 0-4.8 1-6.5 2.6L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset Demo Data</span>
+        </button>
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">SA</div>
+          <div>
+            <strong id="sidebarName">Shahzaman Ali</strong>
+            <span id="sidebarRole">HR Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuToggle" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1>IPECS Consulting <span>— HR Portal</span></h1>
+          <p id="pageSubtitle">Overview of your organization</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" id="globalSearch" placeholder="Quick search employees…" aria-label="Quick search" />
+          </div>
+          <label class="role-switch">
+            <span>Role</span>
+            <select id="roleSwitcher" aria-label="Demo role switcher">
+              <option value="hr">HR Admin</option>
+              <option value="employee">Employee</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0112 0"/><path d="M16 5.5a3 3 0 010 5.8"/><path d="M18 20a5.5 5.5 0 00-3-4.9"/></svg></div>
+              <div><span class="kpi-label">Total Employees</span><strong class="kpi-value" id="kpiEmployees">0</strong></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><span class="kpi-label">Present Today</span><strong class="kpi-value" id="kpiPresent">0</strong></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+              <div><span class="kpi-label">Pending Leave</span><strong class="kpi-value" id="kpiLeave">0</strong></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M8 12v4M12 12v4M16 12v4"/></svg></div>
+              <div><span class="kpi-label">Open Positions</span><strong class="kpi-value" id="kpiPositions">0</strong></div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Weekly Attendance</h2><p>Check-ins across all offices this week</p></div>
+                <span class="pill sky">This Week</span>
+              </div>
+              <div class="chart" id="weeklyChart"></div>
+            </article>
+            <article class="card">
+              <div class="card-head"><div><h2>Recent Activity</h2><p>Latest portal events</p></div></div>
+              <ul class="activity" id="activityFeed"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section class="page" id="page-attendance">
+          <div class="grid-attendance">
+            <article class="card checkin-card">
+              <div class="card-head"><div><h2>Quick Check-In / Check-Out</h2><p>Log your working time for today</p></div></div>
+              <div class="clock" id="liveClock">--:--:--</div>
+              <div class="clock-date" id="liveDate">—</div>
+              <div class="checkin-controls">
+                <label class="field">
+                  <span>Work Mode</span>
+                  <select id="workMode">
+                    <option value="Head Office">Head Office</option>
+                    <option value="Field Visit">Field Visit</option>
+                    <option value="Remote">Remote</option>
+                  </select>
+                </label>
+                <button class="btn primary block" id="punchBtn">Check In</button>
+              </div>
+              <div class="punch-status" id="punchStatus">You have not checked in yet today.</div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Today's Attendance</h2><p id="attendanceCount">—</p></div>
+                <div class="filter-row">
+                  <div class="search-inline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <input type="text" id="attendanceSearch" placeholder="Search by name…" />
+                  </div>
+                  <select id="attendanceFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="Present">Present</option>
+                    <option value="Late">Late</option>
+                    <option value="Absent">Absent</option>
+                    <option value="On Leave">On Leave</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table" id="attendanceTable">
+                  <thead><tr><th>Employee</th><th>Office</th><th>Check-In</th><th>Check-Out</th><th>Work Mode</th><th>Status</th><th class="hr-only-col">Update</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+                <p class="empty-state" id="attendanceEmpty" hidden>No records match your filter.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- EMPLOYEES -->
+        <section class="page" id="page-employees">
+          <article class="card">
+            <div class="card-head">
+              <div><h2>Employee Directory</h2><p id="employeeCount">—</p></div>
+              <div class="filter-row">
+                <div class="search-inline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  <input type="text" id="employeeSearch" placeholder="Search name, role, dept…" />
+                </div>
+                <button class="btn primary" id="openAddEmployee">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  Add Employee
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="employeesTable">
+                <thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Office</th><th>Status</th><th>Email</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="empty-state" id="employeesEmpty" hidden>No employees match your search.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- LEAVE -->
+        <section class="page" id="page-leave">
+          <div class="grid-leave">
+            <article class="card">
+              <div class="card-head"><div><h2>Request Leave</h2><p>Submit a new leave application</p></div></div>
+              <form id="leaveForm" class="form-stack">
+                <label class="field">
+                  <span>Employee</span>
+                  <select id="leaveEmployee" required></select>
+                </label>
+                <label class="field">
+                  <span>Leave Type</span>
+                  <select id="leaveType" required>
+                    <option value="Annual">Annual</option>
+                    <option value="Sick">Sick</option>
+                    <option value="Casual">Casual</option>
+                  </select>
+                </label>
+                <div class="field-row">
+                  <label class="field"><span>Start Date</span><input type="date" id="leaveStart" required /></label>
+                  <label class="field"><span>End Date</span><input type="date" id="leaveEnd" required /></label>
+                </div>
+                <label class="field">
+                  <span>Reason</span>
+                  <textarea id="leaveReason" rows="3" placeholder="Briefly describe the reason…" required></textarea>
+                </label>
+                <button type="submit" class="btn primary block">Submit Request</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h2>Leave Requests</h2><p id="leaveCount">—</p></div>
+                <select id="leaveFilter">
+                  <option value="all">All Requests</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table class="table" id="leaveTable">
+                  <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Reason</th><th>Status</th><th class="hr-only-col">Actions</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+                <p class="empty-state" id="leaveEmpty" hidden>No leave requests found.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAYROLL & RECRUITMENT -->
+        <section class="page" id="page-payroll">
+          <article class="card">
+            <div class="card-head">
+              <div><h2>Monthly Payroll</h2><p id="payrollPeriod">—</p></div>
+              <span class="pill green" id="payrollTotal">—</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="payrollTable">
+                <thead><tr><th>Employee</th><th>Base Salary</th><th>Deductions</th><th>Net Pay</th><th>Status</th><th class="hr-only-col">Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head"><div><h2>Open Positions</h2><p>Active hiring pipelines</p></div><span class="pill sky" id="positionCount">—</span></div>
+              <ul class="positions" id="positionsList"></ul>
+            </article>
+            <article class="card">
+              <div class="card-head"><div><h2>Applicants</h2><p>Recent candidates</p></div></div>
+              <ul class="applicants" id="applicantsList"></ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Employee Details Drawer -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <aside class="drawer" id="employeeDrawer" aria-label="Employee details">
+    <div class="drawer-head">
+      <h2>Employee Profile</h2>
+      <button class="icon-btn" id="closeDrawer" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Add Employee Modal -->
+  <div class="modal-scrim" id="employeeModalScrim">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addEmployeeTitle">
+      <div class="modal-head">
+        <h2 id="addEmployeeTitle">Add New Employee</h2>
+        <button class="icon-btn" data-close="employeeModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <form id="addEmployeeForm" class="form-stack">
+        <div class="field-row">
+          <label class="field"><span>Full Name</span><input type="text" id="empName" required placeholder="e.g. Ayesha Khan" /></label>
+          <label class="field"><span>Role</span><input type="text" id="empRole" required placeholder="e.g. UX Designer" /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Department</span><input type="text" id="empDept" required placeholder="e.g. Design" /></label>
+          <label class="field"><span>Office</span>
+            <select id="empOffice"><option>Karachi</option><option>Hyderabad</option><option>Sukkur</option></select>
+          </label>
+        </div>
+        <label class="field"><span>Email</span><input type="email" id="empEmail" required placeholder="name@ipecs.pk" /></label>
+        <label class="field"><span>Status</span>
+          <select id="empStatus"><option>Active</option><option>On Leave</option><option>Probation</option></select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" data-close="employeeModal">Cancel</button>
+          <button type="submit" class="btn primary">Add Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payslip Modal -->
+  <div class="modal-scrim" id="payslipScrim">
+    <div class="modal payslip" role="dialog" aria-modal="true" aria-labelledby="payslipTitle">
+      <div class="modal-head">
+        <h2 id="payslipTitle">Payslip</h2>
+        <button class="icon-btn" data-close="payslip" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="payslip-body" id="payslipBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
